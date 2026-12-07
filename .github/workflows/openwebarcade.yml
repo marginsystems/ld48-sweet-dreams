@@ -20,7 +20,7 @@ jobs:
           cd /tmp/kiwi
           git checkout abeb7716f458a4af4d97d15c3fd7462d0a51c6a6
           chmod +x gradlew
-          ./gradlew publishToMavenLocal --no-daemon -x test
+          ./gradlew publishToMavenLocal --no-daemon
       - name: Build KorGE JS bundle
         run: |
           chmod +x gradlew
