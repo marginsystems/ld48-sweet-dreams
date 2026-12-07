@@ -14,6 +14,13 @@ jobs:
         with:
           distribution: temurin
           java-version: "11"
+      - name: Build LeHaine/kiwi 0.0.1-SNAPSHOT to mavenLocal
+        run: |
+          git clone https://github.com/LeHaine/kiwi.git /tmp/kiwi
+          cd /tmp/kiwi
+          git checkout abeb7716f458a4af4d97d15c3fd7462d0a51c6a6
+          chmod +x gradlew
+          ./gradlew publishToMavenLocal --no-daemon -x test
       - name: Build KorGE JS bundle
         run: |
           chmod +x gradlew
