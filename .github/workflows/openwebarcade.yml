@@ -23,6 +23,7 @@ jobs:
           ./gradlew publishToMavenLocal --no-daemon
       - name: Build KorGE JS bundle
         run: |
+          echo 'ignore-engines true' >> ~/.yarnrc
           chmod +x gradlew
           ./gradlew jsBrowserProductionWebpack --no-daemon --stacktrace
           mkdir -p owa-out
